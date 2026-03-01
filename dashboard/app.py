@@ -12,9 +12,8 @@ st.set_page_config(
 
 st.title("📊 Event-Driven SaaS Analytics Platform")
 
-# =====================================
 # Sidebar Navigation
-# =====================================
+
 section = st.sidebar.radio(
     "Navigate",
     [
@@ -27,9 +26,9 @@ section = st.sidebar.radio(
     ]
 )
 
-# =====================================
+
 # HOME PAGE
-# =====================================
+
 if section == "Home":
 
     st.header("Event-Driven SaaS Analytics Platform")
@@ -48,9 +47,9 @@ if section == "Home":
 
     st.divider()
 
-    # ============================
+  
     # DATA FLOW ARCHITECTURE
-    # ============================
+ 
 
     st.subheader("🏗 System Architecture & Data Flow")
 
@@ -70,9 +69,9 @@ if section == "Home":
 
     st.divider()
 
-    # ============================
+   
     # SYSTEM ARCHITECTURE
-    # ============================
+    
 
     st.subheader("🏗 System Architecture")
 
@@ -126,9 +125,9 @@ if section == "Home":
 
     st.caption("Navigate using the sidebar to explore business KPIs.")
 
-# =====================================
+
 # EXECUTIVE OVERVIEW
-# =====================================
+
 elif section == "Executive Overview":
 
     st.header("Executive Overview")
@@ -144,9 +143,9 @@ elif section == "Executive Overview":
     col4.metric("Latest Monthly Churn", f"{round(summary['avg_churn'][0]*100,2)}%")
     col5.metric("Average LTV", f"₹{int(summary['avg_ltv'][0]):,}")
 
-# =====================================
+
 # GROWTH
-# =====================================
+
 elif section == "Growth":
 
     st.header("User Growth & Engagement")
@@ -172,9 +171,9 @@ elif section == "Growth":
     st.plotly_chart(fig_dau, use_container_width=True)
     st.plotly_chart(fig_mau, use_container_width=True)
 
-# =====================================
+
 # REVENUE
-# =====================================
+
 elif section == "Revenue":
 
     st.header("Revenue & Monetization")
@@ -192,9 +191,8 @@ elif section == "Revenue":
 
     st.plotly_chart(fig_mrr, use_container_width=True)
 
-# =====================================
 # RETENTION
-# =====================================
+
 elif section == "Retention":
 
     st.header("Churn & Retention Analysis")
@@ -245,9 +243,9 @@ elif section == "Retention":
 
     st.plotly_chart(fig_heatmap, use_container_width=True)
 
-# =====================================
+
 # USER VALUE
-# =====================================
+
 elif section == "User Value":
 
     st.header("💰 Customer Lifetime Value (LTV) Analysis")
@@ -348,145 +346,3 @@ Understanding this distribution helps guide:
 • High-value customer segmentation  
 """)
     
-# import streamlit as st
-# import plotly.express as px
-
-
-# from database import run_query
-# import queries as q
-
-# st.set_page_config(
-#     page_title="Startup Analytics Platform",
-#     layout="wide"
-# )
-
-# st.title("📊 Event-Driven SaaS Analytics Platform")
-
-
-# # Sidebar Navigation
-
-# section = st.sidebar.radio(
-#     "Navigate",
-#     ["Executive Overview", "Growth", "Revenue", "Retention", "User Value"]
-# )
-
-
-# # Executive Overview
-
-# if section == "Executive Overview":
-
-#     st.subheader("Executive Summary")
-
-#     summary = run_query(q.EXEC_SUMMARY)
-
-#     col1, col2, col3, col4, col5 = st.columns(5)
-
-#     col1.metric("Total Users", f"{int(summary['total_users'][0]):,}")
-#     col2.metric("Paying Users", f"{int(summary['paying_users'][0]):,}")
-#     col3.metric("Current MRR", f"₹{int(summary['current_mrr'][0]):,}")
-#     col4.metric("Avg Monthly Churn", f"{round(summary['avg_churn'][0]*100,2)}%")
-#     col5.metric("Avg LTV", f"₹{int(summary['avg_ltv'][0]):,}")
-
-
-# # Growth
-
-# elif section == "Growth":
-
-#     st.subheader("User Growth")
-
-#     dau = run_query(q.DAU_TREND)
-#     mau = run_query(q.MAU_TREND)
-
-#     fig_dau = px.line(dau, x="date_day", y="dau", title="Daily Active Users")
-#     fig_mau = px.line(mau, x="date_day", y="mau", title="Monthly Active Users")
-
-#     st.plotly_chart(fig_dau, use_container_width=True)
-#     st.plotly_chart(fig_mau, use_container_width=True)
-
-
-# # Revenue
-
-# elif section == "Revenue":
-
-#     st.subheader("Revenue & MRR(Monthly Recurring Revenue)")
-
-#     mrr = run_query(q.MRR_TREND)
-
-#     fig_mrr = px.line(
-#         mrr,
-#         x="date_day",
-#         y="mrr",
-#         markers=True,
-#         title="Monthly Recurring Revenue"
-#     )
-
-#     st.plotly_chart(fig_mrr, use_container_width=True)
-
-
-# # Retention
-
-# elif section == "Retention":
-
-#     st.subheader("Churn & Retention")
-
-#     churn = run_query(q.CHURN_TREND)
-#     retention = run_query(q.RETENTION)
-
-#     # ----- Churn Trend Line -----
-#     fig_churn = px.line(
-#         churn,
-#         x="month_start",
-#         y="churn_rate",
-#         markers=True,
-#         title="Monthly Churn Rate"
-#     )
-
-#     st.plotly_chart(fig_churn, use_container_width=True)
-
-#     # ----- Churn Table -----
-#     st.subheader("Monthly Churn Breakdown")
-
-#     churn_display = churn.copy()
-#     churn_display["churn_rate"] = (churn_display["churn_rate"] * 100).round(2)
-
-#     st.dataframe(churn_display)
-
-#     # ----- Cohort Heatmap -----
-#     st.subheader("Retention Cohort Heatmap")
-
-#     pivot = retention.pivot(
-#         index="cohort_month",
-#         columns="month_number",
-#         values="retention_rate"
-#     )
-
-
-#     pivot_pct = pivot * 100
-
-#     fig_heatmap = px.imshow(
-#         pivot_pct,
-#         text_auto=".1f",
-#         aspect="auto",
-#         color_continuous_scale="Blues",
-#         title="Subscription Retention Cohort (%)"
-#     )
-
-#     st.plotly_chart(fig_heatmap, use_container_width=True)
-
-
-# # User Value
-
-# elif section == "User Value":
-
-#     st.subheader("Lifetime Value Analysis")
-
-#     ltv = run_query("SELECT ltv FROM kpi_ltv")
-
-#     fig_ltv = px.histogram(
-#         ltv,
-#         x="ltv",
-#         nbins=30,
-#         title="LTV Distribution"
-#     )
-
-#     st.plotly_chart(fig_ltv, use_container_width=True)
